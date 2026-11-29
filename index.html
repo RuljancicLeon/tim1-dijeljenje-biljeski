@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f2" />
+    <title>Moj profil — Bilješke</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Bilješke, početna stranica">
+        <span class="brand-mark" aria-hidden="true">b.</span>
+        <span>bilješke</span>
+      </a>
+      <span class="topbar-label">studentski prostor</span>
+    </header>
+
+    <main class="layout">
+      <aside class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Tvoj prostor za učenje</p>
+        <h1 id="intro-title">Sve tvoje bilješke, na jednom mjestu.</h1>
+        <p class="intro-copy">Za početak postavi svoj profil. Kasnije ćeš ovdje pronaći predmete i bilješke koje dijeliš s kolegama.</p>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>Jednostavno za pronaći.<br />Lakše za podijeliti.</p>
+        </div>
+      </aside>
+
+      <section class="profile-card" aria-labelledby="page-title">
+        <div class="card-heading">
+          <div class="step-label"><span class="step-dot"></span> KORAK 1 OD 1</div>
+          <h2 id="page-title">Izradi svoj profil</h2>
+          <p id="card-description">Unesi osnovne podatke kako bi te kolege prepoznali.</p>
+        </div>
+
+        <form id="profile-form" novalidate>
+          <label for="full-name">Ime i prezime</label>
+          <input id="full-name" name="fullName" autocomplete="name" placeholder="npr. Ana Horvat" required />
+
+          <label for="email">E-mail adresa</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="ime.prezime@student.hr" required />
+
+          <label for="study-program">Studij</label>
+          <input id="study-program" name="studyProgram" placeholder="npr. Programsko inženjerstvo" required />
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="primary-button" type="submit">Spremi profil <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section id="profile-view" class="profile-view" aria-labelledby="profile-view-title" hidden>
+          <div class="profile-avatar" id="profile-avatar" aria-hidden="true">A</div>
+          <h3 id="profile-view-title"></h3>
+          <p id="profile-view-email" class="profile-email"></p>
+          <div class="detail-row"><span>Studij</span><strong id="profile-view-program"></strong></div>
+          <button class="secondary-button" id="edit-profile" type="button">Uredi profil</button>
+        </section>
+
+        <p class="privacy-note"><span aria-hidden="true">⌑</span> Demo-profil sprema se samo u ovom pregledniku.</p>
+      </section>
+    </main>
+
+    <footer class="footer">Bilješke <span>·</span> Projekt tima 1</footer>
+  </body>
+</html>
