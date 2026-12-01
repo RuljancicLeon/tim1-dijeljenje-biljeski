@@ -2,20 +2,23 @@
 
 Mali web-prototip za projekt tima 1.
 
-## Sprint 1 — KAN-8
-
-Studentski profil može se kreirati i pregledati. U ovom prototipu profil se sprema u `localStorage` preglednika, pa je dostupan samo u istom pregledniku i na istom uređaju.
-
 ## Pokretanje
 
-Otvorite `index.html` u pregledniku. Nisu potrebne dodatne biblioteke ni instalacija.
+Pokrenite statički poslužitelj iz glavne mape projekta:
 
-## Opseg
+    python -m http.server 8000
 
-Ova početna verzija pokriva samo priču KAN-8. Poslovna logika za predmete i predavanja dodaje se u zasebnim dijelovima projekta.
+Zatim u pregledniku otvorite http://localhost:8000. Poslužitelj držite pokrenutim dok koristite aplikaciju; za gašenje pritisnite Ctrl+C u terminalu. Nisu potrebne dodatne biblioteke ni Docker.
 
-## Sprint 1 — KAN-12
+## Funkcionalnosti u Sprintu 1
 
-Stranica `lectures.html` omogućuje stvaranje predavanja i povezivanje s postojećim predmetom. Predavanje se sprema u `localStorage` pod ključem `biljeske.lectures`, u obliku `{ id, name, courseId }`, gdje je `courseId` id predmeta iz ključa `biljeske.courses` (`{ id, name }`).
+- Izrada i pregled studentskog profila.
+- Stvaranje predmeta i pregled popisa predmeta.
+- Stvaranje predavanja uz povezivanje s odabranim predmetom.
+- Pregled predavanja pripadajućih odabranom predmetu.
 
-Ako u `biljeske.courses` još nema nijednog predmeta, obrazac se ne prikazuje i stranica javlja da najprije treba dodati predmet. Predmet se ne stvara automatski.
+Navigacija u zaglavlju povezuje stranice Profil, Predmeti i Predavanja.
+
+## Pohrana podataka
+
+Profil, predmeti i predavanja spremaju se u localStorage preglednika. Podaci ostaju dostupni u istom pregledniku, na istom uređaju i na istoj adresi aplikacije. Ne sinkroniziraju se između računala i nisu zamjena za poslužiteljsku bazu podataka ili prijavu korisnika.
