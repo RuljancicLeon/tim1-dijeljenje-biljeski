@@ -1,0 +1,52 @@
+/* Dopune stila za stranicu predavanja (KAN-12). Osnovni stil dolazi iz styles.css. */
+
+select {
+  width: 100%;
+  height: 48px;
+  padding: 0 38px 0 14px;
+  border: 1px solid #dce4df;
+  border-radius: 9px;
+  outline: none;
+  color: var(--ink);
+  font: 14px 'DM Sans', sans-serif;
+  appearance: none;
+  background: #fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2375817c' stroke-width='1.6' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(38,121,110,.12); }
+
+.form-message.is-success { color: var(--green-dark); }
+
+.empty-note {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--green-soft);
+  color: #3c4f4a;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.lecture-list-section { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.lecture-list-section h3 { margin: 0 0 12px; font: 700 15px Manrope, sans-serif; }
+.list-empty { margin: 0; color: var(--muted); font-size: 13px; }
+.lecture-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.lecture-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.lecture-list strong { font-size: 14px; font-weight: 600; }
+.lecture-list span { color: var(--muted); font-size: 12px; text-align: right; }
+
+@media (max-width: 760px) {
+  .lecture-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .lecture-list span { text-align: left; }
+}

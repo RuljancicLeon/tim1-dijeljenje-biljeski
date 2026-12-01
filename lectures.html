@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f2" />
+    <title>Predavanja — Bilješke</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="lectures.css" />
+    <script src="lectures.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Bilješke, početna stranica">
+        <span class="brand-mark" aria-hidden="true">b.</span>
+        <span>bilješke</span>
+      </a>
+      <span class="topbar-label">predavanja</span>
+    </header>
+
+    <main class="layout">
+      <aside class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Predavanja</p>
+        <h1 id="intro-title">Svako predavanje pripada svom predmetu.</h1>
+        <p class="intro-copy">Odaberi predmet, unesi naziv predavanja i spremi ga. Veza s predmetom ostaje zapisana, pa se predavanje kasnije može pronaći uz svoj predmet.</p>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>Prvo predmet.<br />Zatim predavanje.</p>
+        </div>
+      </aside>
+
+      <section class="profile-card" aria-labelledby="page-title">
+        <div class="card-heading">
+          <div class="step-label"><span class="step-dot"></span> NOVO PREDAVANJE</div>
+          <h2 id="page-title">Stvori predavanje</h2>
+          <p id="card-description">Poveži predavanje s predmetom kojem pripada.</p>
+        </div>
+
+        <p class="empty-note" id="no-courses" role="status" hidden>
+          Još nema nijednog predmeta. Predavanje se može stvoriti tek kad postoji barem jedan predmet jer se predavanje mora povezati s predmetom. Najprije dodaj predmet, pa se vrati na ovu stranicu.
+        </p>
+
+        <form id="lecture-form" novalidate hidden>
+          <label for="lecture-name">Naziv predavanja</label>
+          <input id="lecture-name" name="lectureName" placeholder="npr. Uvod u algoritme" required />
+
+          <label for="course-select">Predmet</label>
+          <select id="course-select" name="courseId" required>
+            <option value="">Odaberi predmet</option>
+          </select>
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="primary-button" type="submit">Spremi predavanje <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section class="lecture-list-section" aria-labelledby="lecture-list-title">
+          <h3 id="lecture-list-title">Spremljena predavanja</h3>
+          <p class="list-empty" id="no-lectures">Još nema spremljenih predavanja.</p>
+          <ul class="lecture-list" id="lecture-list"></ul>
+        </section>
+
+        <p class="privacy-note"><span aria-hidden="true">⌑</span> Predavanja se spremaju samo u ovom pregledniku.</p>
+      </section>
+    </main>
+
+    <footer class="footer">Bilješke <span>·</span> Projekt tima 1</footer>
+  </body>
+</html>
