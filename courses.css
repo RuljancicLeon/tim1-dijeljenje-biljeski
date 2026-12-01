@@ -1,0 +1,12 @@
+/* Dodaci samo za stranicu predmeta; osnovni izgled dolazi iz styles.css */
+.layout { align-items: start; }
+.layout .profile-card { justify-self: stretch; max-width: none; }
+.course-list, .lecture-list { margin: 0; padding: 0; list-style: none; }
+.course-list { display: grid; gap: 8px; }
+.course-button { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); text-align: left; font: 600 14px 'DM Sans', sans-serif; cursor: pointer; transition: border-color .15s, background .15s; }
+.course-button:hover { border-color: var(--green); }
+.course-button[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
+.lectures-panel { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.lectures-panel h3 { margin: 0 0 10px; font: 700 16px Manrope, sans-serif; }
+.lecture-list li { padding: 6px 0 6px 14px; border-left: 2px solid var(--green-soft); font-size: 14px; }
+.empty-note { margin: 0; color: var(--muted); font-size: 13px; }
