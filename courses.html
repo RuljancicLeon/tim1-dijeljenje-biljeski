@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f2" />
+    <title>Predmeti — Bilješke</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="courses.css" />
+    <script src="courses.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Bilješke, početna stranica">
+        <span class="brand-mark" aria-hidden="true">b.</span>
+        <span>bilješke</span>
+      </a>
+      <span class="topbar-label">predmeti</span>
+    </header>
+
+    <main class="layout">
+      <section class="profile-card" aria-labelledby="create-title">
+        <div class="card-heading">
+          <div class="step-label"><span class="step-dot"></span> NOVI PREDMET</div>
+          <h2 id="create-title">Stvori predmet</h2>
+          <p>Unesi naziv predmeta kako bi ga spremio.</p>
+        </div>
+
+        <form id="course-form" novalidate>
+          <label for="course-name">Naziv predmeta</label>
+          <input id="course-name" name="courseName" placeholder="npr. Programsko inženjerstvo" required />
+
+          <p class="form-message" id="course-message" role="status" aria-live="polite"></p>
+          <button class="primary-button" type="submit">Spremi predmet <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="profile-card" aria-labelledby="list-title">
+        <div class="card-heading">
+          <div class="step-label"><span class="step-dot"></span> PREGLED</div>
+          <h2 id="list-title">Moji predmeti</h2>
+          <p>Odaberi predmet za prikaz njegovih predavanja.</p>
+        </div>
+
+        <p id="courses-empty" class="empty-note">Još nema spremljenih predmeta.</p>
+        <ul id="courses-list" class="course-list"></ul>
+
+        <section id="lectures-panel" class="lectures-panel" aria-labelledby="lectures-title" aria-live="polite" hidden>
+          <h3 id="lectures-title"></h3>
+          <p id="lectures-empty" class="empty-note">Ovaj predmet još nema predavanja.</p>
+          <ul id="lectures-list" class="lecture-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">Bilješke <span>·</span> Projekt tima 1</footer>
+  </body>
+</html>
