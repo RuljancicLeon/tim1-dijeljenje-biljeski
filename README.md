@@ -4,11 +4,23 @@ Mali web-prototip za projekt tima 1.
 
 ## Pokretanje
 
+### Python
+
 Pokrenite statički poslužitelj iz glavne mape projekta:
 
     python -m http.server 8000
 
-Zatim u pregledniku otvorite http://localhost:8000. Poslužitelj držite pokrenutim dok koristite aplikaciju; za gašenje pritisnite Ctrl+C u terminalu. Nisu potrebne dodatne biblioteke ni Docker.
+Zatim otvorite http://localhost:8000. Za gašenje pritisnite Ctrl+C u terminalu.
+
+### Docker
+
+Uz instaliran Docker Desktop pokrenite:
+
+    docker compose up --build
+
+Zatim otvorite http://localhost:8080. Za gašenje pritisnite Ctrl+C, a za uklanjanje kontejnera pokrenite docker compose down.
+
+Docker samo poslužuje statičke datoteke preko Nginxa; aplikacija ne koristi dodatne biblioteke, bazu ni backend.
 
 ## Funkcionalnosti u Sprintu 1
 
