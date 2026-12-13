@@ -1,36 +1,19 @@
 # Dijeljenje bilješki
 
-Mali web-prototip za projekt tima 1.
+Mali web-prototip za projekt tima 1. Sprint 3 dodaje ASP.NET Core API za studentski profil; predmeti i predavanja zasad ostaju u `localStorage` preglednika.
 
-## Pokretanje
+## Pokretanje cijele aplikacije
 
-### Python
-
-Pokrenite statički poslužitelj iz glavne mape projekta:
-
-    python -m http.server 8000
-
-Zatim otvorite http://localhost:8000. Za gašenje pritisnite Ctrl+C u terminalu.
-
-### Docker
-
-Uz instaliran Docker Desktop pokrenite:
+Uz Docker Desktop pokrenite iz glavne mape projekta:
 
     docker compose up --build
 
-Zatim otvorite http://localhost:8080. Za gašenje pritisnite Ctrl+C, a za uklanjanje kontejnera pokrenite docker compose down.
+Otvorite http://localhost:8080. Za drugi port postavite `APP_PORT` prije pokretanja. Zaustavite aplikaciju s Ctrl+C i po želji uklonite kontejnere naredbom `docker compose down`. SQLite baza ostaje u Docker volumenu `notes-data`.
 
-Docker samo poslužuje statičke datoteke preko Nginxa; aplikacija ne koristi dodatne biblioteke, bazu ni backend.
+Nginx poslužuje sučelje i prosljeđuje `/api` zahtjeve ASP.NET Core backendu. OpenAPI specifikacija dostupna je na `/openapi/v1.json`, a provjera rada API-ja na `/health`.
 
-## Funkcionalnosti u Sprintu 1
+## Backend za profil
 
-- Izrada i pregled studentskog profila.
-- Stvaranje predmeta i pregled popisa predmeta.
-- Stvaranje predavanja uz povezivanje s odabranim predmetom.
-- Pregled predavanja pripadajućih odabranom predmetu.
+Projekt API-ja nalazi se u `backend/Notes.Api`. Dostupni su `GET /api/profile` i `PUT /api/profile`. Ako profil još ne postoji, GET vraća 404; PUT ga stvara ili ažurira. Detalji implementacije i primijenjeni obrasci opisani su u [backend/README.md](backend/README.md).
 
-Navigacija u zaglavlju povezuje stranice Profil, Predmeti i Predavanja.
-
-## Pohrana podataka
-
-Profil, predmeti i predavanja spremaju se u localStorage preglednika. Podaci ostaju dostupni u istom pregledniku, na istom uređaju i na istoj adresi aplikacije. Ne sinkroniziraju se između računala i nisu zamjena za poslužiteljsku bazu podataka ili prijavu korisnika.
+Profil se sprema u SQLite bazu na poslužitelju. Predmeti i predavanja se u ovom Sprintu i dalje spremaju lokalno u pregledniku.

@@ -14,7 +14,7 @@ export function createProfileView(documentRef = document) {
     form.hidden = true;
     view.hidden = false;
     heading.textContent = 'Tvoj profil';
-    description.textContent = 'Podaci koje si spremio u ovom pregledniku.';
+    description.textContent = 'Podaci spremljeni na poslužitelju.';
     message.textContent = '';
   }
 

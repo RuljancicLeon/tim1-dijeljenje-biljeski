@@ -1,5 +1,3 @@
-const STORAGE_KEY = 'biljeske.student-profile';
-
 function hasRequiredFields(profile) {
   return Boolean(
     profile?.fullName
@@ -8,19 +6,35 @@ function hasRequiredFields(profile) {
   );
 }
 
-export function createProfileRepository(storage) {
+export function createProfileRepository(fetchImpl = fetch) {
   return {
-    load() {
-      try {
-        const profile = JSON.parse(storage.getItem(STORAGE_KEY) || 'null');
-        return hasRequiredFields(profile) ? profile : null;
-      } catch {
+    async load() {
+      const response = await fetchImpl('/api/profile');
+
+      if (response.status === 404) {
         return null;
       }
+
+      if (!response.ok) {
+        throw new Error('Profil se nije mogao učitati.');
+      }
+
+      const profile = await response.json();
+      return hasRequiredFields(profile) ? profile : null;
     },
 
-    save(profile) {
-      storage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    async save(profile) {
+      const response = await fetchImpl('/api/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profile),
+      });
+
+      if (!response.ok) {
+        throw new Error('Profil se nije mogao spremiti.');
+      }
+
+      return response.json();
     },
   };
 }
