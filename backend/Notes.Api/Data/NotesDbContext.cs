@@ -10,6 +10,8 @@ public sealed class NotesDbContext(DbContextOptions<NotesDbContext> options)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(NotesDbContext).Assembly);
+
         modelBuilder.Entity<StudentProfile>(entity =>
         {
             entity.HasKey(profile => profile.Id);
