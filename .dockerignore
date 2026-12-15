@@ -6,3 +6,4 @@ backend/Notes.Api/obj
 README.md
 Dockerfile
 compose.yaml
+backend/Notes.Api.Tests
