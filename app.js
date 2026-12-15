@@ -4,7 +4,7 @@ import { createProfileValidator } from './profile-validation.js';
 import { createProfileView } from './profile-view.js';
 
 const view = createProfileView();
-const repository = createProfileRepository(window.localStorage);
+const repository = createProfileRepository();
 const validator = createProfileValidator();
 
 const controller = createProfileController({ view, repository, validator });

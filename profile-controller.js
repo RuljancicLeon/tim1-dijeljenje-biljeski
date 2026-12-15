@@ -1,5 +1,5 @@
 export function createProfileController({ view, repository, validator }) {
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const profile = view.readForm();
@@ -11,25 +11,40 @@ export function createProfileController({ view, repository, validator }) {
     }
 
     try {
-      repository.save(profile);
+      await repository.save(profile);
       view.showProfile(profile);
     } catch {
-      view.showMessage('Profil se nije mogao spremiti u ovom pregledniku.');
+      view.showMessage('Profil se nije mogao spremiti na poslužitelju.');
     }
   }
 
   view.onSubmit(handleSubmit);
-  view.onEdit(() => view.showForm(repository.load()));
+  view.onEdit(async () => {
+    try {
+      view.showForm(await repository.load());
+    } catch {
+      view.showMessage('Profil se ne može dohvatiti s poslužitelja.');
+    }
+  });
 
-  return {
-    initialize() {
-      const profile = repository.load();
+  async function loadProfile() {
+    try {
+      const profile = await repository.load();
 
       if (profile) {
         view.showProfile(profile);
       } else {
         view.showForm();
       }
+    } catch {
+      view.showForm();
+      view.showMessage('Profil se ne može dohvatiti. Pokreni aplikaciju putem Docker Composea.');
+    }
+  }
+
+  return {
+    initialize() {
+      void loadProfile();
     },
   };
 }

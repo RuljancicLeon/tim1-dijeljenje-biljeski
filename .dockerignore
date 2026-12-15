@@ -1,6 +1,8 @@
 .git
 .github
 node_modules
+backend/Notes.Api/bin
+backend/Notes.Api/obj
 README.md
 Dockerfile
 compose.yaml

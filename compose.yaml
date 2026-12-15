@@ -2,4 +2,20 @@ services:
   web:
     build: .
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+    depends_on:
+      - api
+  api:
+    build:
+      context: .
+      dockerfile: backend/Notes.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Data Source=/app/data/notes.db
+    expose:
+      - "8080"
+    volumes:
+      - notes-data:/app/data
+
+volumes:
+  notes-data:
