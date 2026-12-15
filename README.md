@@ -17,3 +17,13 @@ Nginx poslužuje sučelje i prosljeđuje `/api` zahtjeve ASP.NET Core backendu. 
 Projekt API-ja nalazi se u `backend/Notes.Api`. Dostupni su `GET /api/profile` i `PUT /api/profile`. Ako profil još ne postoji, GET vraća 404; PUT ga stvara ili ažurira. Detalji implementacije i primijenjeni obrasci opisani su u [backend/README.md](backend/README.md).
 
 Profil se sprema u SQLite bazu na poslužitelju. Predmeti i predavanja se u ovom Sprintu i dalje spremaju lokalno u pregledniku.
+
+## Backend za predmete
+
+Isti API nudi `GET /api/courses`, `GET /api/courses/{id}`, `POST /api/courses` i `GET /api/courses/search?query=...&by=name|code`. Predmeti se spremaju u istu SQLite bazu. Stranica Predmeti u sučelju zasad i dalje koristi `localStorage`. Detalji i primijenjeni obrasci opisani su u [backend/COURSES-LARISA.md](backend/COURSES-LARISA.md).
+
+## Testovi backenda
+
+Uz instaliran .NET 10 SDK pokrenite iz glavne mape projekta:
+
+    dotnet test backend/Notes.Api.Tests
