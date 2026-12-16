@@ -22,6 +22,12 @@ Profil se sprema u SQLite bazu na poslužitelju. Predmeti i predavanja se u ovom
 
 Isti API nudi `GET /api/courses`, `GET /api/courses/{id}`, `POST /api/courses` i `GET /api/courses/search?query=...&by=name|code`. Predmeti se spremaju u istu SQLite bazu. Stranica Predmeti u sučelju zasad i dalje koristi `localStorage`. Detalji i primijenjeni obrasci opisani su u [backend/COURSES-LARISA.md](backend/COURSES-LARISA.md).
 
+## Backend za predavanja i bilješke
+
+API nudi `GET` i `POST /api/courses/{courseId}/lectures` za pregled i stvaranje predavanja predmeta, `GET /api/lectures/{id}` te `GET` i `POST /api/lectures/{lectureId}/notes` za pregled i učitavanje bilješki predavanja. Podaci se spremaju u istu SQLite bazu. Stranica Predavanja zasad i dalje koristi `localStorage`. Detalji i primijenjeni obrasci (Factory Method, Facade, Observer) opisani su u [backend/LECTURES-LEON.md](backend/LECTURES-LEON.md).
+
+Ako Docker volumen `notes-data` postoji iz ranije verzije, nove tablice se neće stvoriti; tada jednom pokrenite `docker compose down -v` (briše i spremljene podatke).
+
 ## Testovi backenda
 
 Uz instaliran .NET 10 SDK pokrenite iz glavne mape projekta:
