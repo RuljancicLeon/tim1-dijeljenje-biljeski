@@ -24,7 +24,7 @@ U jednoj rečenici: kontroler preda zahtjev Facadeu, Facade kod stvaranja korist
 ## Napomene
 
 - Zajednički `NotesDbContext` nije mijenjan: `CourseConfiguration` pronalazi se automatski preko `ApplyConfigurationsFromAssembly`. U `Program.cs` dodan je samo poziv `AddCourses()`.
-- Baza se stvara s `EnsureCreated`, kao i za profil. Ako Docker volumen `notes-data` već postoji iz ranije verzije bez predmeta, tablica `Courses` neće se dodati; tada jednom pokreni `docker compose down -v` (briše i spremljeni profil).
+- Baza se inicijalizira s `EnsureCreated`. Ako Docker volumen već postoji, aplikacija pri pokretanju stvara nedostajuće tablice `Courses`, `Lectures` i `LectureNotes` bez brisanja postojećih podataka.
 - Sučelje stranice Predmeti i dalje koristi `localStorage`; povezivanje sučelja s ovim API-jem nije dio KAN-55.
 - Pretraživanje filtrira predmete u memoriji kako bi usporedba bez obzira na velika i mala slova radila i za hrvatska slova (SQLite `LIKE` to radi samo za ASCII). Za mali broj predmeta u prototipu to je dovoljno.
 
