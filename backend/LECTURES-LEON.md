@@ -32,7 +32,7 @@ U jednoj rečenici: kontroler preda zahtjev Facadeu, Facade bilješku stvori pre
 - Predavanje je povezano s predmetom stranim ključem na tablicu `Courses`, a bilješka s predavanjem; Facade postojanje provjerava i sam kako bi vratio 404 s porukom.
 - Facade za provjeru predmeta koristi postojeći `ICourseRepository` iz modula predmeta, bez izmjena u tom modulu.
 - Bilješka je tekstualna (naslov i sadržaj u JSON-u); učitavanje datoteka nije dio KAN-56.
-- Baza se stvara s `EnsureCreated`. Ako Docker volumen `notes-data` već postoji iz ranije verzije, tablice `Lectures` i `LectureNotes` neće se dodati; tada jednom pokreni `docker compose down -v` (briše i postojeće podatke).
+- Baza se inicijalizira s `EnsureCreated`. Ako Docker volumen već postoji, aplikacija pri pokretanju stvara nedostajuće tablice `Courses`, `Lectures` i `LectureNotes` bez brisanja postojećih podataka.
 - Sučelje stranice Predavanja i dalje koristi `localStorage`; povezivanje sučelja s ovim API-jem nije dio KAN-56.
 
 ## Testovi
