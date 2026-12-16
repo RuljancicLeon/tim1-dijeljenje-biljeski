@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Notes.Api.Courses;
 using Notes.Api.Data;
+using Notes.Api.Lectures;
 using Notes.Api.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +21,7 @@ builder.Services.AddScoped<IProfileSaveStrategy, CreateProfileSaveStrategy>();
 builder.Services.AddScoped<IProfileSaveStrategy, UpdateProfileSaveStrategy>();
 builder.Services.AddScoped<ProfileFacade>();
 builder.Services.AddCourses();
+builder.Services.AddLecturesAndNotes();
 
 var app = builder.Build();
 
